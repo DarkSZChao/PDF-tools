@@ -1,0 +1,13 @@
+.build/
+/web/vendor/
+node_modules/
+.wrangler/
+.agents/
+.aws/
+.codex/
+.env
+.env.*
+.dev.vars*
+*.key
+*.pem
+*.pdf

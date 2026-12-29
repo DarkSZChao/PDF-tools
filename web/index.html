@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>PDF 工作台</title>
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="stylesheet" href="./assets/style.css">
+  <script type="module" src="./assets/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="./" aria-label="PDF 工作台首页">
+        <span class="brand-icon" aria-hidden="true" data-icon="document"></span>
+        <span>PDF <span class="brand-sub">工作台</span></span>
+      </a>
+      <span class="privacy"><span data-icon="shield" aria-hidden="true"></span> 文件仅在本机浏览器处理</span>
+    </div>
+  </header>
+  <main class="layout">
+    <nav class="toolbox" aria-label="PDF 工具">
+      <h2 class="panel-label">PDF 工具</h2>
+      <select id="tool-select" class="tool-select" aria-label="选择 PDF 工具" disabled></select>
+      <div id="tools" class="tools"></div>
+    </nav>
+    <section class="work" aria-labelledby="tool-name">
+      <div class="work-head">
+        <div>
+          <div class="tool-category" id="tool-category"></div>
+          <h1 id="tool-name">合并 PDF</h1>
+          <p id="tool-help" class="tool-help"></p>
+        </div>
+        <div id="tool-icon" class="tool-hero-icon" aria-hidden="true"></div>
+      </div>
+      <section id="empty" class="dropzone" aria-label="添加文件">
+        <span class="drop-icon" data-icon="upload" aria-hidden="true"></span>
+        <h2>拖入文件开始处理</h2>
+        <p>支持 PDF、JPG、PNG、WebP 等常用图片</p>
+        <button class="button primary" type="button" id="choose" disabled><span data-icon="plus" aria-hidden="true"></span> 选择文件</button>
+      </section>
+      <section id="preview" class="preview" aria-label="文件预览" hidden>
+        <header class="preview-head">
+          <div>
+            <h2 id="preview-name"></h2>
+            <p id="preview-meta"></p>
+          </div>
+          <button type="button" class="button quiet small" id="add"><span data-icon="plus" aria-hidden="true"></span> 添加文件</button>
+        </header>
+        <div id="pages" class="pages"></div>
+        <div id="page-nav" class="page-nav" hidden>
+          <button type="button" class="icon-button" id="previous" aria-label="上一组页面"><span data-icon="left" aria-hidden="true"></span></button>
+          <input type="number" id="crop-preview-page" class="crop-preview-page" aria-label="剪裁预览页码" min="1" step="1" hidden>
+          <span id="page-span"></span>
+          <button type="button" class="icon-button" id="next" aria-label="下一组页面"><span data-icon="right" aria-hidden="true"></span></button>
+        </div>
+      </section>
+      <form id="operation" class="operation" hidden>
+        <div id="fields" class="fields"></div>
+        <div id="field-help" class="field-help"></div>
+        <div class="action-bar">
+          <span id="scope"></span>
+          <button type="submit" class="button primary" id="run"></button>
+        </div>
+      </form>
+      <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+    </section>
+    <aside class="queue" aria-labelledby="queue-title">
+      <header class="queue-head">
+        <h2 id="queue-title">工作区 <span id="counter" class="counter">0</span></h2>
+        <button id="clear" class="button quiet small" type="button" disabled>清空</button>
+      </header>
+      <div id="queue-empty" class="queue-empty">
+        <span data-icon="layers" aria-hidden="true"></span>
+        <p>还没有文件</p>
+      </div>
+      <ol id="files" class="files"></ol>
+      <div class="queue-actions">
+        <button id="undo" class="button quiet small" type="button" disabled><span data-icon="undo" aria-hidden="true"></span> 撤销上一步</button>
+        <button id="download" class="button secondary" type="button" disabled><span data-icon="download" aria-hidden="true"></span><span id="download-label">下载结果</span></button>
+      </div>
+      <p class="expiry" id="expiry" hidden><span data-icon="clock" aria-hidden="true"></span><span id="expiry-label"></span></p>
+    </aside>
+  </main>
+  <input id="file-input" type="file" multiple accept=".pdf,image/*" hidden>
+</body>
+</html>

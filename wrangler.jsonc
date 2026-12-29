@@ -1,0 +1,13 @@
+{
+  "name": "pdf-tools",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "build": {
+    "command": "npm --prefix scripts run build",
+    "watch_dir": ["scripts/vendor.js", "scripts/package.json", "scripts/package-lock.json"]
+  },
+  "assets": {
+    "directory": "./web"
+  }
+}

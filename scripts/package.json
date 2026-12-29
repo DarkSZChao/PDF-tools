@@ -1,0 +1,16 @@
+{
+  "name": "pdf-tools",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npm ci --omit=optional --ignore-scripts && node vendor.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.0",
+    "@soulehshaikh99/qpdf-wasm": "0.4.1",
+    "fflate": "0.8.3",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.5.438"
+  }
+}
